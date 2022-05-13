@@ -253,6 +253,47 @@ public class PopSortDemo {
 
 
 ```java
+package com.example.demo.lagou.leetcode;
+
+import java.util.Arrays;
+
+/**
+ * 功能描述
+ *
+ * @since 2022-05-12
+ */
+public class LC001 {
+
+    public static int[] twoSum(int[] nums, int target) {
+        int index1 = 0;
+        int index2 = 0;
+        boolean find = false;
+        for (int i = 0; i < nums.length; i++) {
+            if (!find) {
+                int left = nums[i];
+                index1 = i;
+                for (int j = i + 1; j < nums.length; j++) {
+                    int sum = left + nums[j];
+                    if (sum == target) {
+                        index2 = j;
+                        find = true;
+                        break;
+                    }
+                }
+            }
+
+        }
+        int[] result = {index1, index2};
+        return result;
+    }
+
+    public static void main(String[] args) {
+        int[] nums = {3, 2, 3};
+        int target = 6;
+        System.out.println(Arrays.toString(twoSum(nums, target)));
+
+    }
+}
 
 
 ```
